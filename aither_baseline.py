@@ -489,4 +489,8 @@ with gr.Blocks(css=custom_css, title="Aither — AI Health Scanner") as demo:
     reset_btn.click(reset_timeline, inputs=[history], outputs=[out, history, persona_out, radar_out, extra_out])
 
 if __name__ == "__main__":
-    demo.launch()
+    import os
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
